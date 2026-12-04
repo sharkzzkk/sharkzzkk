@@ -12,6 +12,7 @@
 
 <a href="https://github.com/sharkzzkk"><img src="https://img.shields.io/badge/GitHub-sharkzzkk-171426?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
 <a href="https://github.com/sharkzzkk/Dizzer"><img src="https://img.shields.io/badge/Featured%20project-Dizzer-6D4AFF?style=for-the-badge&logo=android&logoColor=white" alt="Dizzer"></a>
+<a href="https://sharkzzkk.github.io/sharkzzkk/"><img src="https://img.shields.io/badge/Profile%20docs-Read%20the%20docs-63D8FF?style=for-the-badge&logo=readthedocs&logoColor=080B17" alt="Profile documentation"></a>
 
 ### Building software. Exploring systems. Shipping ideas.
 
