@@ -633,12 +633,16 @@
         if (profile.avatar_url) byId("heroAvatar").alt = display + " GitHub avatar";
       }
       function renderStats(profile, repos) {
-        const stars = repos.reduce(function (total, repo) { return total + (Number(repo.stargazers_count) || 0); }, 0);
-        const forks = repos.reduce(function (total, repo) { return total + (Number(repo.forks_count) || 0); }, 0);
-        setMetric("followers", profile.followers);
-        setMetric("repos", profile.public_repos);
-        setMetric("stars", stars);
-        setMetric("forks", forks);
+        if (profile) {
+          setMetric("followers", profile.followers);
+          setMetric("repos", profile.public_repos);
+        }
+        if (Array.isArray(repos)) {
+          const stars = repos.reduce(function (total, repo) { return total + (Number(repo.stargazers_count) || 0); }, 0);
+          const forks = repos.reduce(function (total, repo) { return total + (Number(repo.forks_count) || 0); }, 0);
+          setMetric("stars", stars);
+          setMetric("forks", forks);
+        }
         setText("metricsUpdated", "UPDATED " + new Intl.DateTimeFormat("en-US", { hour: "2-digit", minute: "2-digit" }).format(new Date()));
       }
       function renderDizzer(repos) {
@@ -868,7 +872,7 @@
         if (repoResult.status === "fulfilled") {
           repositories = repoResult.value.filter(function (repo) { return !repo.private; });
           allRepositories = repositories.slice();
-          renderStats(profileResult.status === "fulfilled" ? profileResult.value : { followers: 0, public_repos: repositories.length }, repositories);
+          renderStats(profileResult.status === "fulfilled" ? profileResult.value : null, repositories);
           renderDizzer(repositories);
           updateLanguageFilter();
           renderRepos();
@@ -876,6 +880,7 @@
           setText("repoStatus", repositories.length + " PUBLIC REPOSITORIES");
           hadData = true;
         } else {
+          if (profileResult.status === "fulfilled") renderStats(profileResult.value, null);
           setText("repoStatus", "REPOSITORIES UNAVAILABLE");
           byId("repoGrid").textContent = "";
           const msg = document.createElement("div");
