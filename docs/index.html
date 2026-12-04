@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b17">
+  <meta name="description" content="Profile documentation for sharkzzkk — software, systems, Android development, and Dizzer.">
+  <title>sharkzzkk — Profile Documentation</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080b17;
+      --panel: #0d1222;
+      --panel-2: #11182b;
+      --line: rgba(172, 184, 222, .13);
+      --text: #edf0ff;
+      --muted: #9aa5c2;
+      --purple: #b99aff;
+      --cyan: #63d8ff;
+      --green: #86e3bd;
+      --sidebar: 264px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 28px; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 72% -10%, rgba(109, 74, 255, .16), transparent 34rem),
+        radial-gradient(ellipse at 100% 48%, rgba(99, 216, 255, .07), transparent 28rem),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--cyan); }
+    .layout { min-height: 100vh; }
+    aside {
+      position: fixed; inset: 0 auto 0 0; width: var(--sidebar);
+      display: flex; flex-direction: column; padding: 28px 20px;
+      background: rgba(8, 11, 23, .86); border-right: 1px solid var(--line);
+      backdrop-filter: blur(18px); z-index: 5;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; padding: 0 10px 30px; }
+    .brand img { width: 40px; height: 40px; object-fit: contain; }
+    .brand-name { font-weight: 760; letter-spacing: -.03em; }
+    .brand-sub { display: block; color: var(--muted); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+    .nav-label { color: #687493; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; padding: 12px 12px 8px; }
+    nav { display: grid; gap: 5px; }
+    nav a {
+      display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+      border: 1px solid transparent; border-radius: 10px; color: var(--muted);
+      font-size: 13px; transition: .18s ease;
+    }
+    nav a span { color: #65708f; font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    nav a:hover { background: rgba(185, 154, 255, .08); border-color: rgba(185, 154, 255, .16); color: var(--text); }
+    .side-bottom { margin-top: auto; padding: 18px 12px 4px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+    .side-bottom strong { display: block; color: var(--green); font-weight: 600; margin-bottom: 5px; }
+    main { margin-left: var(--sidebar); max-width: 1160px; padding: 30px clamp(24px, 6vw, 82px) 80px; }
+    .topline { display: flex; align-items: center; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .crumb { display: flex; gap: 9px; align-items: center; }
+    .crumb b { color: var(--purple); font-weight: 600; }
+    .top-link { border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; letter-spacing: 0; text-transform: none; }
+    .hero { position: relative; overflow: hidden; margin: 54px 0 72px; padding: clamp(28px, 5vw, 58px); border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(120deg, rgba(185,154,255,.11), rgba(99,216,255,.045) 60%, rgba(13,18,34,.8)); }
+    .hero:after { content: ""; position: absolute; width: 330px; height: 330px; right: -140px; top: -170px; border: 1px solid rgba(185,154,255,.22); border-radius: 50%; box-shadow: 0 0 0 35px rgba(185,154,255,.025), 0 0 0 70px rgba(185,154,255,.02); pointer-events: none; }
+    .eyebrow { color: var(--cyan); font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .17em; text-transform: uppercase; }
+    h1 { margin: 18px 0 14px; max-width: 720px; font-size: clamp(38px, 6vw, 68px); letter-spacing: -.065em; line-height: 1.04; }
+    h1 em { color: var(--purple); font-style: normal; }
+    .hero p { max-width: 640px; color: #b2bdd8; font-size: 16px; margin: 0; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .button { display: inline-flex; gap: 9px; align-items: center; border-radius: 9px; padding: 10px 15px; font-size: 12px; font-weight: 650; border: 1px solid var(--line); background: rgba(255,255,255,.035); }
+    .button.primary { color: #100d20; background: var(--purple); border-color: var(--purple); }
+    .button:hover { transform: translateY(-1px); color: var(--text); border-color: var(--cyan); }
+    .button.primary:hover { color: #100d20; background: #cbb6ff; }
+    .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+    .meta-card { padding: 15px 17px; border: 1px solid var(--line); border-radius: 12px; background: rgba(8,11,23,.35); }
+    .meta-card small { display: block; color: var(--muted); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
+    .meta-card strong { display: block; margin-top: 4px; font-size: 13px; font-weight: 650; }
+    section { margin: 0 0 66px; }
+    .section-head { display: flex; align-items: baseline; gap: 13px; margin-bottom: 18px; }
+    .section-no { color: var(--cyan); font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    h2 { margin: 0; font-size: 23px; letter-spacing: -.035em; }
+    .section-intro { max-width: 760px; margin: -4px 0 22px 35px; color: var(--muted); font-size: 14px; }
+    .panel { background: linear-gradient(145deg, rgba(17,24,43,.92), rgba(13,18,34,.8)); border: 1px solid var(--line); border-radius: 15px; padding: 22px; }
+    .overview-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 14px; }
+    .overview-grid p { color: #b8c1d9; font-size: 14px; margin: 0; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .tag { padding: 5px 9px; border: 1px solid rgba(185,154,255,.2); border-radius: 7px; color: #cbb9ff; background: rgba(185,154,255,.06); font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .profile-card { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .avatar { width: 54px; height: 54px; border-radius: 15px; border: 1px solid var(--line); margin-bottom: 12px; }
+    .profile-card strong { font-size: 15px; }
+    .profile-card small { color: var(--muted); }
+    .focus-grid, .stack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .focus-card h3, .stack-card h3 { margin: 0 0 8px; font-size: 14px; }
+    .focus-card p, .stack-card p { margin: 0; color: var(--muted); font-size: 12px; }
+    .focus-icon { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-bottom: 15px; border-radius: 9px; color: var(--cyan); background: rgba(99,216,255,.08); border: 1px solid rgba(99,216,255,.13); font-size: 14px; }
+    .project { display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; align-items: center; }
+    .project-kicker { color: var(--purple); font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .16em; text-transform: uppercase; }
+    .project h3 { margin: 8px 0; font-size: 29px; letter-spacing: -.045em; }
+    .project p { color: #b8c1d9; font-size: 13px; }
+    .project-details { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .detail { padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: rgba(8,11,23,.32); }
+    .detail small { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .1em; }
+    .detail strong { display: block; margin-top: 4px; font-size: 12px; }
+    .notice { margin-top: 18px; padding: 12px 14px; border-left: 2px solid var(--purple); background: rgba(185,154,255,.06); color: var(--muted); font-size: 11px; }
+    .stack-card { min-height: 116px; }
+    .stack-card code { display: inline-block; margin-bottom: 12px; color: var(--cyan); font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .now-list { display: grid; gap: 10px; }
+    .now-item { display: flex; gap: 12px; align-items: flex-start; color: #bac4dc; font-size: 13px; }
+    .dot { flex: 0 0 7px; height: 7px; margin-top: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px rgba(134,227,189,.4); }
+    .links-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .link-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 15px; border: 1px solid var(--line); border-radius: 11px; background: rgba(17,24,43,.65); font-size: 12px; }
+    .link-card span { color: var(--muted); display: block; font-size: 10px; }
+    .arrow { color: var(--cyan); font-size: 17px; }
+    footer { border-top: 1px solid var(--line); padding-top: 22px; color: #687493; font-size: 11px; display: flex; justify-content: space-between; gap: 14px; }
+    @media (max-width: 900px) {
+      :root { --sidebar: 218px; }
+      .overview-grid, .project { grid-template-columns: 1fr; }
+      .focus-grid, .stack-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      aside { position: relative; width: auto; height: auto; padding: 17px 18px 12px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .brand { padding: 0 4px 13px; }
+      .nav-label, .side-bottom { display: none; }
+      nav { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; }
+      nav a { white-space: nowrap; padding: 7px 9px; font-size: 11px; }
+      nav a span { display: none; }
+      main { margin-left: 0; padding: 22px 18px 52px; }
+      .topline { font-size: 9px; }
+      .hero { margin: 30px 0 52px; padding: 26px 21px; }
+      .hero p { font-size: 14px; }
+      .meta { grid-template-columns: 1fr; }
+      .focus-grid, .stack-grid, .links-grid { grid-template-columns: 1fr; }
+      .section-intro { margin-left: 0; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <a class="brand" href="#top" aria-label="Back to top">
+        <img src="../assets/brand-mark.svg" alt="">
+        <div><div class="brand-name">sharkzzkk</div><span class="brand-sub">profile documentation</span></div>
+      </a>
+      <div class="nav-label">Documentation</div>
+      <nav aria-label="Main navigation">
+        <a href="#overview"><span>01</span> Overview</a>
+        <a href="#focus"><span>02</span> Areas of focus</a>
+        <a href="#project"><span>03</span> Featured project</a>
+        <a href="#stack"><span>04</span> Tech stack</a>
+        <a href="#now"><span>05</span> Now building</a>
+        <a href="#links"><span>06</span> Links</a>
+      </nav>
+      <div class="side-bottom"><strong>● Public profile</strong>Independent developer profile<br>Updated alongside the repository</div>
+    </aside>
+
+    <main id="top">
+      <div class="topline">
+        <div class="crumb"><b>DOCS</b><span>/</span><span>PROFILE</span><span>/</span><span>OVERVIEW</span></div>
+        <a class="top-link" href="https://github.com/sharkzzkk">github.com/sharkzzkk ↗</a>
+      </div>
+
+      <header class="hero">
+        <div class="eyebrow">Profile documentation · sharkzzkk</div>
+        <h1>Building software.<br><em>Exploring systems.</em></h1>
+        <p>A compact guide to the projects, technologies, and areas of interest behind this GitHub profile.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="https://github.com/sharkzzkk/Dizzer">Explore Dizzer ↗</a>
+          <a class="button" href="https://github.com/sharkzzkk?tab=repositories">Browse repositories ↗</a>
+        </div>
+        <div class="meta">
+          <div class="meta-card"><small>GitHub handle</small><strong>@sharkzzkk</strong></div>
+          <div class="meta-card"><small>Featured project</small><strong>Dizzer · Android</strong></div>
+          <div class="meta-card"><small>Main interests</small><strong>UX · Systems · Mobile</strong></div>
+        </div>
+      </header>
+
+      <section id="overview">
+        <div class="section-head"><span class="section-no">01 /</span><h2>Overview</h2></div>
+        <div class="overview-grid">
+          <div class="panel">
+            <p>I enjoy building software with a focus on <strong>product experience, interface design, and the systems behind the screen</strong>. This profile brings together work around mobile development, native performance, and thoughtful user experiences.</p>
+            <div class="tag-list"><span class="tag">software</span><span class="tag">product experience</span><span class="tag">interface design</span><span class="tag">systems</span></div>
+          </div>
+          <div class="panel profile-card">
+            <img class="avatar" src="https://avatars.githubusercontent.com/u/308955788?v=4" alt="sharkzzkk GitHub avatar">
+            <strong>sharkzzkk</strong>
+            <small>GitHub profile</small>
+          </div>
+        </div>
+      </section>
+
+      <section id="focus">
+        <div class="section-head"><span class="section-no">02 /</span><h2>Areas of focus</h2></div>
+        <p class="section-intro">The themes that shape the work and projects presented on this profile.</p>
+        <div class="focus-grid">
+          <article class="panel focus-card"><div class="focus-icon">✳</div><h3>Product experience</h3><p>Creating interfaces that feel coherent, intentional, and easy to use.</p></article>
+          <article class="panel focus-card"><div class="focus-icon">▤</div><h3>Mobile development</h3><p>Exploring Android, native capabilities, and polished mobile interactions.</p></article>
+          <article class="panel focus-card"><div class="focus-icon">⌘</div><h3>Systems & integration</h3><p>Working across language boundaries and connecting the pieces behind an app.</p></article>
+        </div>
+      </section>
+
+      <section id="project">
+        <div class="section-head"><span class="section-no">03 /</span><h2>Featured project</h2></div>
+        <div class="panel project">
+          <div>
+            <div class="project-kicker">Featured repository</div>
+            <h3>Dizzer</h3>
+            <p>An unofficial Android music client bringing together a Liquid Glass-inspired interface with integrations for Spotify and YouTube Music. The project explores music playback, native Android UX, and a modern visual language.</p>
+            <a class="button primary" href="https://github.com/sharkzzkk/Dizzer">View source code ↗</a>
+          </div>
+          <div class="project-details">
+            <div class="detail"><small>Platform</small><strong>Android</strong></div>
+            <div class="detail"><small>Interface</small><strong>Kotlin · Jetpack Compose</strong></div>
+            <div class="detail"><small>Systems</small><strong>Rust · C++</strong></div>
+            <div class="detail"><small>Integrations</small><strong>Spotify · YouTube Music</strong></div>
+            <div class="detail"><small>License</small><strong>GPL-3.0-or-later</strong></div>
+            <div class="detail"><small>Project type</small><strong>Independent / unofficial</strong></div>
+          </div>
+        </div>
+        <div class="notice">Dizzer is an independent, unofficial project and is not affiliated with, endorsed by, or sponsored by Spotify or YouTube.</div>
+      </section>
+
+      <section id="stack">
+        <div class="section-head"><span class="section-no">04 /</span><h2>Technology snapshot</h2></div>
+        <p class="section-intro">Technologies listed here reflect the Dizzer project; they are not intended as an exhaustive inventory of personal skills.</p>
+        <div class="stack-grid">
+          <article class="panel stack-card"><code>01 / KOTLIN</code><h3>Kotlin</h3><p>Core Android application development.</p></article>
+          <article class="panel stack-card"><code>02 / ANDROID</code><h3>Android</h3><p>Native mobile platform and application environment.</p></article>
+          <article class="panel stack-card"><code>03 / COMPOSE</code><h3>Jetpack Compose</h3><p>Declarative UI toolkit for the app interface.</p></article>
+          <article class="panel stack-card"><code>04 / RUST</code><h3>Rust</h3><p>Systems-level component in the project stack.</p></article>
+          <article class="panel stack-card"><code>05 / C++</code><h3>C++</h3><p>Native systems integration in the project stack.</p></article>
+        </div>
+      </section>
+
+      <section id="now">
+        <div class="section-head"><span class="section-no">05 /</span><h2>Now building</h2></div>
+        <div class="panel now-list">
+          <div class="now-item"><span class="dot"></span><span>Building and refining <strong>Dizzer</strong>.</span></div>
+          <div class="now-item"><span class="dot"></span><span>Exploring Android development and cross-language systems integration.</span></div>
+          <div class="now-item"><span class="dot"></span><span>Paying attention to performance, architecture, and interface polish.</span></div>
+        </div>
+      </section>
+
+      <section id="links">
+        <div class="section-head"><span class="section-no">06 /</span><h2>Links & resources</h2></div>
+        <div class="links-grid">
+          <a class="link-card" href="https://github.com/sharkzzkk"><div><strong>GitHub profile</strong><span>Projects and activity</span></div><b class="arrow">↗</b></a>
+          <a class="link-card" href="https://github.com/sharkzzkk/Dizzer"><div><strong>Dizzer repository</strong><span>Featured project source</span></div><b class="arrow">↗</b></a>
+          <a class="link-card" href="https://github.com/sharkzzkk?tab=repositories"><div><strong>All repositories</strong><span>Browse public work</span></div><b class="arrow">↗</b></a>
+        </div>
+      </section>
+
+      <footer><span>sharkzzkk · Profile documentation</span><span>Less noise. Better software. One commit at a time.</span></footer>
+    </main>
+  </div>
+</body>
+</html>
