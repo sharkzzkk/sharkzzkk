@@ -1,15 +1,19 @@
-<!-- Profile README for sharkzzkk -->
+<!-- sharkzzkk profile — custom visual identity -->
 
 <div align="center">
 
-# sharkzzkk
+<img src="./assets/profile-banner.svg" width="100%" alt="sharkzzkk — engineering, systems and creative software">
+
+<br>
+
+<img src="./assets/brand-mark.svg" width="86" alt="sharkzzkk monogram">
+
+<br>
+
+<a href="https://github.com/sharkzzkk"><img src="https://img.shields.io/badge/GitHub-sharkzzkk-171426?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
+<a href="https://github.com/sharkzzkk/Dizzer"><img src="https://img.shields.io/badge/Featured%20project-Dizzer-6D4AFF?style=for-the-badge&logo=android&logoColor=white" alt="Dizzer"></a>
 
 ### Building software. Exploring systems. Shipping ideas.
-
-<p>
-  <a href="https://github.com/sharkzzkk"><img src="https://img.shields.io/badge/GitHub-sharkzzkk-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
-  <a href="https://github.com/sharkzzkk/Dizzer"><img src="https://img.shields.io/badge/Featured%20project-Dizzer-7C3AED?style=for-the-badge&logo=android&logoColor=white" alt="Dizzer"></a>
-</p>
 
 </div>
 
@@ -25,12 +29,12 @@ I’m interested in the intersection of mobile development, native performance, 
 
 ---
 
-## featured project
+## featured_project
 
 <div align="center">
 
 <a href="https://github.com/sharkzzkk/Dizzer">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=sharkzzkk&repo=Dizzer&theme=tokyonight&hide_border=true&bg_color=0D1117" alt="Dizzer repository card">
+  <img src="https://github-readme-stats.vercel.app/api/pin/?username=sharkzzkk&repo=Dizzer&theme=tokyonight&hide_border=true&bg_color=080B17&title_color=B99AFF&icon_color=63D8FF" alt="Dizzer repository card">
 </a>
 
 </div>
@@ -50,7 +54,7 @@ I’m interested in the intersection of mobile development, native performance, 
 
 ---
 
-## tech stack
+## tech_stack
 
 <div align="center">
 
@@ -62,30 +66,30 @@ I’m interested in the intersection of mobile development, native performance, 
 
 </div>
 
-*Technologies listed here reflect the Dizzer project, not an exhaustive list of personal skills.*
+<sub>Technologies listed here reflect the Dizzer project, not an exhaustive list of personal skills.</sub>
 
 ---
 
-## github stats
+## github_stats
 
 <div align="center">
 
 <a href="https://github.com/sharkzzkk">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=sharkzzkk&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&include_all_commits=true" alt="GitHub stats">
+  <img height="165" src="https://github-readme-stats.vercel.app/api?username=sharkzzkk&show_icons=true&theme=tokyonight&hide_border=true&bg_color=080B17&title_color=B99AFF&icon_color=63D8FF&include_all_commits=true" alt="GitHub stats">
 </a>
 <a href="https://github.com/sharkzzkk">
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=sharkzzkk&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117" alt="Most used languages">
+  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=sharkzzkk&layout=compact&theme=tokyonight&hide_border=true&bg_color=080B17&title_color=B99AFF" alt="Most used languages">
 </a>
 
 <br>
 
-<img src="https://streak-stats.demolab.com?user=sharkzzkk&theme=tokyonight&hide_border=true&background=0D1117" alt="GitHub contribution streak">
+<img src="https://streak-stats.demolab.com?user=sharkzzkk&theme=tokyonight&hide_border=true&background=080B17&ring=B99AFF&fire=63D8FF&currStreakLabel=B99AFF" alt="GitHub contribution streak">
 
 </div>
 
 ---
 
-## currently
+## now_building
 
 - Building and refining **Dizzer**.
 - Exploring Android development and cross-language systems integration.
@@ -102,7 +106,11 @@ I’m interested in the intersection of mobile development, native performance, 
 <br><br>
 
 <a href="https://github.com/sharkzzkk?tab=repositories">
-  <img src="https://img.shields.io/badge/Explore%20my%20repositories-161B22?style=for-the-badge&logo=github&logoColor=white" alt="Explore repositories">
+  <img src="https://img.shields.io/badge/Explore%20repositories-171426?style=for-the-badge&logo=github&logoColor=white" alt="Explore repositories">
 </a>
+
+<br><br>
+
+<sub>Visual identity and banner crafted for this profile · <a href="./assets/profile-banner.svg">Banner source</a> · <a href="./assets/brand-mark.svg">Brand mark</a></sub>
 
 </div>
